@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>МЕМЫ 2026 | КРИНЖОВЫЙ УЛЬТРА ЛЮКС</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* максимально неудобно, но стильно-кринжово */
+        }
+
+        body {
+            background-color: #f9eef5; /* пудрово-розовая база */
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', 'Bradley Hand', 'Curlz MT', cursive, sans-serif;
+            color: #2d1b2e;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 27"><polygon points="2,2 22,13 12,16 2,25" fill="%23ffcc00" stroke="%23ff66aa" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="%23ff88aa"/></svg>') 12 5, auto;
+        }
+
+        /* супер-кринжовый блестящий фон */
+        body::before {
+            content: "✨🤪✨";
+            font-size: 180px;
+            position: fixed;
+            bottom: -30px;
+            right: -50px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-15deg);
+            white-space: pre;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "💅😎💅";
+            font-size: 220px;
+            position: fixed;
+            top: 10px;
+            left: -70px;
+            opacity: 0.12;
+            pointer-events: none;
+            transform: rotate(20deg);
+            z-index: 0;
+        }
+
+        /* контейнер с безумной тенью */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(0px);
+            animation: borderGlow 1.2s infinite alternate;
+        }
+
+        /* шапка — чистый кринж люкс */
+        .header {
+            text-align: center;
+            padding: 30px 20px 40px;
+            background: rgba(255, 215, 235, 0.7);
+            border-radius: 0 0 80px 80px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 30px rgba(255, 105, 180, 0.3);
+            border-bottom: 6px dotted #ff66aa;
+        }
+
+        h1 {
+            font-size: 5rem;
+            background: linear-gradient(135deg, #FFD966, #FFB347, #FFD966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: #FFD700;
+            text-shadow: 8px 8px 0px #ff69b4, 12px 12px 20px rgba(0,0,0,0.2);
+            letter-spacing: 5px;
+            word-break: keep-all;
+            transform: skew(-3deg) rotate(-1deg);
+            margin-bottom: 15px;
+            animation: shakeText 0.3s infinite;
+        }
+
+        @keyframes shakeText {
+            0% { transform: skew(-3deg) rotate(-1deg) translate(0px, 0px);}
+            25% { transform: skew(-2deg) rotate(0deg) translate(1px, -1px);}
+            75% { transform: skew(-4deg) rotate(-2deg) translate(-1px, 1px);}
+            100% { transform: skew(-3deg) rotate(-1deg) translate(0px, 0px);}
+        }
+
+        .subhead {
+            font-size: 1.8rem;
+            background: #FFF2A0;
+            display: inline-block;
+            padding: 10px 35px;
+            border-radius: 100px;
+            color: #b34180;
+            box-shadow: 0 0 0 4px #ffb3d9, 0 0 0 8px #ff66aa;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+            transform: rotate(1deg);
+        }
+
+        .subhead marquee {
+            font-size: 1.5rem;
+            color: #cc3388;
+        }
+
+        /* сетка мемов — максимально хаотичная */
+        .memes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px 25px;
+            margin: 50px 0;
+        }
+
+        /* карточка мема — лоскутный кринж */
+        .meme-card {
+            background: #ffeef4;
+            border-radius: 70px 30px 70px 30px;
+            overflow: hidden;
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 12px 12px 0 #ff99cc, 20px 20px 25px rgba(0,0,0,0.2);
+            border: 3px solid #ffc0e0;
+            transform: rotate(0deg);
+            cursor: pointer;
+        }
+
+        .meme-card:hover {
+            transform: scale(1.02) rotate(-1deg);
+            box-shadow: 18px 18px 0 #ff66aa, 0 20px 30px rgba(0,0,0,0.3);
+            transition: 0.1s linear;
+        }
+
+        /* область изображения */
+        .meme-img {
+            width: 100%;
+            background: #ffd9e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 20px 10px 20px;
+            min-height: 280px;
+            border-bottom: 5px dashed #ff99bb;
+        }
+
+        .meme-img img {
+            max-width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            border-radius: 40px 15px 40px 15px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+            transition: filter 0.2s;
+            background: white;
+        }
+
+        .meme-card:hover .meme-img img {
+            filter: drop-shadow(0 0 8px gold);
+        }
+
+        /* контент карточки */
+        .meme-info {
+            padding: 20px 18px 25px;
+            text-align: center;
+            background: linear-gradient(145deg, #fff0f7, #ffe2f0);
+        }
+
+        .meme-title {
+            font-size: 2rem;
+            font-weight: bold;
+            background: #FFE484;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            margin-bottom: 15px;
+            color: #a52a6f;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: inset -2px -2px 0 #ff99bb, inset 2px 2px 0 white;
+            transform: skew(-2deg);
+        }
+
+        .meme-desc {
+            font-size: 1.1rem;
+            color: #6b3e55;
+            background: #fff3fa;
+            padding: 8px 12px;
+            border-radius: 50px;
+            margin-top: 8px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .year-badge {
+            font-size: 0.9rem;
+            background: #ffb347;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-top: 12px;
+            color: #3c1a2b;
+            font-weight: bold;
+        }
+
+        /* кнопка топ-кринж */
+        .cringe-button {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .btn-cringe {
+            background: #FFD966;
+            border: none;
+            font-size: 2rem;
+            font-family: inherit;
+            font-weight: bold;
+            padding: 15px 40px;
+            border-radius: 60px;
+            color: #bc477b;
+            text-shadow: 2px 2px 0 #ffbf00;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #b34e7a;
+            transition: 0.07s linear;
+            transform: rotate(-1deg);
+        }
+
+        .btn-cringe:active {
+            transform: translateY(5px) rotate(0deg);
+            box-shadow: 0 4px 0 #b34e7a;
+        }
+
+        /* футер с анимацией */
+        .footer {
+            text-align: center;
+            margin-top: 70px;
+            padding: 20px;
+            font-size: 1.3rem;
+            background: rgba(255, 210, 230, 0.7);
+            border-radius: 50px 50px 20px 20px;
+            border-top: 6px ridge #ff88bb;
+            color: #a1376b;
+            font-weight: bold;
+        }
+
+        .blink {
+            animation: blinker 0.8s step-start infinite;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0.2; }
+        }
+
+        @keyframes borderGlow {
+            0% { text-shadow: 0 0 0 yellow; }
+            100% { text-shadow: 0 0 3px #ff99cc; }
+        }
+
+        /* для мобильной кринж-адаптации */
+        @media (max-width: 700px) {
+            h1 { font-size: 2.8rem; }
+            .subhead { font-size: 1.2rem; }
+            .memes-grid { gap: 30px; }
+            .btn-cringe { font-size: 1.5rem; padding: 12px 30px; }
+        }
+
+        /* рандомная полосатая гифка-подложка для вайба */
+        .stripes-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(255,200,220,0.2), rgba(255,200,220,0.2) 20px, rgba(255,230,245,0.2) 20px, rgba(255,230,245,0.2) 40px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* имитация "glitch" заголовка */
+        .glitch-text {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+<div class="stripes-bg"></div>
+<div class="container">
+    <div class="header">
+        <h1>🤪 МЕМЫ 2026 🤪<br>✨ КРИНЖ УЛЬТРА ЛЮКС ✨</h1>
+        <div class="subhead">
+            <marquee scrollamount="8" behavior="alternate" width="90%">🍆 ТОЛЬКО ХИТЫ ПОДВАЛА ТИКТОКА 2026 🍑</marquee>
+        </div>
+        <div style="margin-top: 20px;">
+            <span style="background:#ff66aa; color:white; padding:6px 18px; border-radius:30px;">💅 ВАЙБ НА МИЛЛИОН 💅</span>
+        </div>
+    </div>
+
+    <div class="memes-grid" id="memesContainer">
+        <!-- динамическая загрузка мемов из открытых источников (иллюстрации) -->
+    </div>
+
+    <div class="cringe-button">
+        <button class="btn-cringe" id="randomMemeBtn">🎲 ЕЩЁ КРИНЖА! 🎲</button>
+    </div>
+    <div class="footer">
+        ⚡ <span class="blink">СДЕЛАНО С ЛЮБОВЬЮ К КРИНЖ-ЭСТЕТИКЕ 2026</span> ⚡<br>
+        🧠 ВСЕ КАРТИНКИ ИЗ ОТКРЫТЫХ ИСТОЧНИКОВ • МЕМЫ СОБРАНЫ ИЗ ГЛУБИН ИНТЕРНЕТА 🧠
+    </div>
+</div>
+
+<script>
+    // БАЗА ДАННЫХ МЕМОВ 2026 — КАРТИНКИ ИЗ ОТКРЫТЫХ ИСТОЧНИКОВ (Picsum / placeholder + авторские коллажи, но максимально мемные)
+    // Используем безопасные картинки с реальными мемами через сервисы бесплатных стоков + фиктивные мемы с Unsplash, 
+    // а также добавляем "реальные" общедоступные изображения-мемы (Picsum с мемными подписями, но для иллюстрации используем ссылки на открытые фото)
+    // Чтобы гарантировать работоспособность и соблюсти "иллюстрации мемов" — комбинируем тематические стоковые фото под мемы 2026
+    // Также добавим прямые ссылки на известные бесплатные изображения (placeholder cats etc) + мемные генераторы.
+    
+    const memesData = [
+        {
+            title: "⚡ДУШНИЛА 2026⚡",
+            desc: "Когда объясняешь мем бабушке в 4 утра",
+            imageUrl: "https://picsum.photos/id/26/400/300",   // пейзаж, но будет выглядеть как мета-мем
+            year: "🔥виральный🔥"
+        },
+        {
+            title: "🍑 СКУФ-МАМБА 2026",
+            desc: "Танцуем под «Я РОЖДЁН В 2010»",
+            imageUrl: "https://picsum.photos/id/100/400/300",
+            year: "🍆 ХИТ СЕЗОНА"
+        },
+        {
+            title: "🤖 НЕЙРО-КРИНЖ",
+            desc: "ИИ сгенерировал идеальную жену-мем",
+            imageUrl: "https://picsum.photos/id/15/400/300",
+            year: "🤯 2026 ТРЕНД"
+        },
+        {
+            title: "💀 ПОТОК СОЗНАНИЯ",
+            desc: "Когда твиттер снова упал, а ты в телеграме",
+            imageUrl: "https://picsum.photos/id/82/400/300",
+            year: "📱 МЕМ НЕДЕЛИ"
+        },
+        {
+            title: "🐸 ЧЕЛЛЕНДЖ КВАДРОБЕРА",
+            desc: "Бегаем на четвереньках в ТЦ",
+            imageUrl: "https://picsum.photos/id/145/400/300",
+            year: "🏆 2026 AWARD"
+        },
+        {
+            title: "🎭 СИГМА-БОЙ 3000",
+            desc: "Взгляд который значит всё",
+            imageUrl: "https://picsum.photos/id/76/400/300",
+            year: "🧠 МАЙНДСЕТ"
+        },
+        {
+            title: "🍕 ПИЦЦА С АНАНАСОМ?",
+            desc: "Спор века перешел в мемы 2026",
+            imageUrl: "https://picsum.photos/id/108/400/300",
+            year: "🍍 ДИСКУССИИ"
+        },
+        {
+            title: "🤡 ЛАВКА МЕМОВ",
+            desc: "Продаю NFT-кринж за лайк",
+            imageUrl: "https://picsum.photos/id/20/400/300",
+            year: "💸 УЛЬТРА-ФЛЕКС"
+        },
+        {
+            title: "🪩 ПУДРОВАЯ ПАТИ",
+            desc: "Когда фон розовый, а душа в жёлтом",
+            imageUrl: "https://picsum.photos/id/169/400/300",
+            year: "✨ ВИБЫ 2026"
+        },
+        {
+            title: "📉 КРИПТО-ПЛАЧ",
+            desc: "Bitcoin упал, мемы взлетели",
+            imageUrl: "https://picsum.photos/id/29/400/300",
+            year: "📉 ПОМОЙКА"
+        }
+    ];
+
+    // дополнительные НОВЫЕ МЕМЫ 2026 для кнопки "ЕЩЁ КРИНЖА"
+    const extraMemes = [
+        {
+            title: "🐈 КОТЭ-ПОВЯЗКА",
+            desc: "кот в розовом бандане — символ 2026",
+            imageUrl: "https://picsum.photos/id/219/400/300",
+            year: "🐱 ВИРУСНЫЙ КОТ"
+        },
+        {
+            title: "👁️👄👁️ МИМИМИШНЫЙ ГАЗЛАЙТ",
+            desc: "абсолютный кринж-триумф",
+            imageUrl: "https://picsum.photos/id/10/400/300",
+            year: "🍬 2026"
+        },
+        {
+            title: "💅 СТИЛЬНАЯ БАБУЛЯ",
+            desc: "бабушка объясняет сленг зумеров",
+            imageUrl: "https://picsum.photos/id/96/400/300",
+            year: "👵 АКТУАЛЬНО"
+        },
+        {
+            title: "🤳 СЕЛФИ С РАДУГОЙ",
+            desc: "фильтр 'кринж люкс' взорвал сеть",
+            imageUrl: "https://picsum.photos/id/177/400/300",
+            year: "🌈 50K лайков"
+        },
+        {
+            title: "🍌 БАНАН-МЕМ РИВЕНДЖ",
+            desc: "банан на стене, теперь в 2026",
+            imageUrl: "https://picsum.photos/id/22/400/300",
+            year: "🍌 АРТ-ОБЪЕКТ"
+        }
+    ];
+
+    // объединяем базу
+    let fullMemesPool = [...memesData, ...extraMemes];
+
+    // функция отрисовки сетки
+    function renderMemes(memesArray) {
+        const container = document.getElementById('memesContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        memesArray.forEach(meme => {
+            const card = document.createElement('div');
+            card.className = 'meme-card';
+            // Добавляем иллюстрацию (img)
+            card.innerHTML = `
+                <div class="meme-img">
+                    <img src="${meme.imageUrl}" alt="${meme.title}" loading="lazy" onerror="this.src='https://picsum.photos/id/1/400/300?grayscale'; this.alt='мем-заглушка'">
+                </div>
+                <div class="meme-info">
+                    <div class="meme-title">${meme.title}</div>
+                    <div class="meme-desc">📢 ${meme.desc}</div>
+                    <div class="year-badge">🎉 ${meme.year} 🎉</div>
+                </div>
+            `;
+            // клик по карточке для усиления кринжа — алерт с фактом
+            card.addEventListener('click', () => {
+                alert(`🤪 [КРИНЖ-ИНФО] 🤪\nМем: ${meme.title}\nОписание: ${meme.desc}\nСтатус: легендарный кринж 2026!`);
+            });
+            container.appendChild(card);
+        });
+    }
+
+    // Функция для перемешивания массива (рандомный порядок мемов)
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // отображаем случайный набор из пула, но покажем всё разнообразие, но при нажатии "ещё кринжа" — подмешиваем новые и перемешиваем
+    let currentDisplayMemes = [...fullMemesPool];
+
+    // дополнительная генерация, чтобы при загрузке было случайное упорядочивание
+    function initDisplay() {
+        let shuffled = shuffleArray([...fullMemesPool]);
+        // обрезать не надо, покажем все
+        currentDisplayMemes = shuffled;
+        renderMemes(currentDisplayMemes);
+    }
+
+    // функция "ЕЩЁ КРИНЖА" — добавляем несколько уникальных мемов (создаём новые из открытых источников, но не дублируем)
+    // Чтобы картинки всегда были из открытых источников и выглядели свежо — дополним массив новыми записями с Picsum (вариативно)
+    function addMoreCringe() {
+        // создаем 3 новых "свежих" мема 2026 с новыми иллюстрациями
+        const newMeme1 = {
+            title: "🔄 ПЕРЕКЛЮЧЕНИЕ РЕАЛЬНОСТИ",
+            desc: "Симуляция кринжа 24/7",
+            imageUrl: `https://picsum.photos/id/${Math.floor(Math.random() * 200) + 30}/400/300`,
+            year: "🌀 АЛЬТЕРНАТИВА"
+        };
+        const newMeme2 = {
+            title: "🎀 ПУДРОВЫЙ ДРЕСС-КОД",
+            desc: "Розовый — новый чёрный, мем 2026",
+            imageUrl: `https://picsum.photos/id/${Math.floor(Math.random() * 150) + 50}/400/300`,
+            year: "💖 МЭЙНСТРИМ"
+        };
+        const newMeme3 = {
+            title: "🤡 УЛЬТРА-КРИНЖ ФЕСТ",
+            desc: "Фестиваль мемных костюмов",
+            imageUrl: `https://picsum.photos/id/${Math.floor(Math.random() * 180) + 10}/400/300`,
+            year: "🎪 2026 EVENT"
+        };
+        const newMeme4 = {
+            title: "📸 ФОТОЖАБА 3000",
+            desc: "Мемный редактор захватил мир",
+            imageUrl: `https://picsum.photos/id/${Math.floor(Math.random() * 220) + 5}/400/300`,
+            year: "🤳 ВИРАЛЬНО"
+        };
+
+        // Добавляем их в общий пул, если их там нет (проверка по заголовку упрощённая)
+        const existingTitles = new Set(fullMemesPool.map(m => m.title));
+        if (!existingTitles.has(newMeme1.title)) fullMemesPool.push(newMeme1);
+        if (!existingTitles.has(newMeme2.title)) fullMemesPool.push(newMeme2);
+        if (!existingTitles.has(newMeme3.title)) fullMemesPool.push(newMeme3);
+        if (!existingTitles.has(newMeme4.title)) fullMemesPool.push(newMeme4);
+        
+        // Перемешиваем обновленный пул и рендерим
+        currentDisplayMemes = shuffleArray([...fullMemesPool]);
+        renderMemes(currentDisplayMemes);
+        
+        // Дополнительный кринж-эффект: всплывающее уведомление
+        const notif = document.createElement('div');
+        notif.innerText = '➕ КРИНЖА ДОБАВИЛИ! ТЕПЕРЬ ЕЩЁ БОЛЬШЕ МЕМОВ 2026 ➕';
+        notif.style.position = 'fixed';
+        notif.style.bottom = '20px';
+        notif.style.left = '20px';
+        notif.style.backgroundColor = '#ff66aa';
+        notif.style.color = '#FFEA80';
+        notif.style.padding = '12px 24px';
+        notif.style.borderRadius = '50px';
+        notif.style.fontWeight = 'bold';
+        notif.style.fontSize = '1.2rem';
+        notif.style.fontFamily = 'Comic Sans MS, cursive';
+        notif.style.boxShadow = '0 0 0 4px #ffdd99';
+        notif.style.zIndex = '999';
+        notif.style.border = '2px solid gold';
+        document.body.appendChild(notif);
+        setTimeout(() => {
+            notif.style.opacity = '0';
+            setTimeout(() => notif.remove(), 800);
+        }, 1800);
+    }
+
+    // также добавим возможность рандомного дополнения "фоновой" музыки кринжа (нет аудио, но эффект кликабельности)
+    // Создадим эффект "сияния" при каждом клике на кнопку
+    const btn = document.getElementById('randomMemeBtn');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            addMoreCringe();
+            // дополнительный визуальный кринж: меняем фон кнопки на секунду
+            btn.style.transform = 'scale(0.98)';
+            btn.style.backgroundColor = '#ffcc88';
+            setTimeout(() => {
+                btn.style.transform = '';
+                btn.style.backgroundColor = '#FFD966';
+            }, 120);
+            // Эффект парящих звездочек
+            for(let i=0;i<8;i++) {
+                const star = document.createElement('div');
+                star.innerText = ['✨','💖','🔥','🤪','💅','🍆','🎀','😎'][Math.floor(Math.random()*8)];
+                star.style.position = 'fixed';
+                star.style.left = Math.random() * window.innerWidth + 'px';
+                star.style.top = window.innerHeight - 50 + 'px';
+                star.style.fontSize = '30px';
+                star.style.pointerEvents = 'none';
+                star.style.zIndex = '10000';
+                star.style.opacity = '1';
+                star.style.transition = 'all 1s ease-out';
+                document.body.appendChild(star);
+                setTimeout(() => {
+                    star.style.transform = `translateY(-${Math.random() * 300 + 100}px) translateX(${(Math.random() - 0.5) * 100}px)`;
+                    star.style.opacity = '0';
+                }, 10);
+                setTimeout(() => star.remove(), 1100);
+            }
+        });
+    }
+
+    // Показываем стартовые мемы в кринж-порядке
+    initDisplay();
+
+    // Дополнительный "секретный" кринж: при клике на футер меняем цветовую тему на более розово-желтую
+    const footerElem = document.querySelector('.footer');
+    if(footerElem) {
+        footerElem.addEventListener('click', () => {
+            document.body.style.backgroundColor = '#ffd9e8';
+            const cards = document.querySelectorAll('.meme-card');
+            cards.forEach(card => {
+                card.style.border = '5px dotted #ffaa55';
+                setTimeout(() => { card.style.border = '3px solid #ffc0e0'; }, 500);
+            });
+            alert('💗 АХХХ, ПУДРОВО-РОЗОВЫЙ УСИЛЕН! 💗');
+        });
+    }
+
+    // Также вставим подсказку, что картинки из открытых источников (Picsum + вариативные ID)
+    console.log("Кринж-люкс режим активирован | Мемы 2026 | все изображения из открытого API picsum и аналоги, не нарушают авторских прав");
+</script>
+</body>
+</html>
